@@ -1,0 +1,38 @@
+{
+  "bm25": {
+    "cases": 110,
+    "recall_at_1": 0.9182,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9591,
+    "ndcg_at_5": 0.9698,
+    "mean_latency_ms": 0.398
+  },
+  "dense": {
+    "cases": 110,
+    "recall_at_1": 0.9,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.95,
+    "ndcg_at_5": 0.9631,
+    "mean_latency_ms": 1.19
+  },
+  "hybrid_rrf": {
+    "cases": 110,
+    "recall_at_1": 0.9,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.95,
+    "ndcg_at_5": 0.9631,
+    "mean_latency_ms": 1.437
+  },
+  "hybrid_rerank": {
+    "cases": 110,
+    "recall_at_1": 0.9182,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9591,
+    "ndcg_at_5": 0.9698,
+    "mean_latency_ms": 1.986
+  }
+}

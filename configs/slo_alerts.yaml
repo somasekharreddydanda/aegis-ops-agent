@@ -1,0 +1,26 @@
+groups:
+  - name: aegis_ops_slos
+    rules:
+      - alert: AegisOpsHighP95Latency
+        expr: histogram_quantile(0.95, sum(rate(aegis_triage_latency_seconds_bucket[5m])) by (le)) > 1.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "AegisOps triage p95 latency exceeded 1.8s SLO"
+
+      - alert: AegisOpsToolFailureSpike
+        expr: sum(rate(aegis_mcp_tool_executions_total{status="error"}[5m])) / clamp_min(sum(rate(aegis_mcp_tool_executions_total[5m])), 1) > 0.03
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MCP tool execution error rate exceeded 3% SLO"
+
+      - alert: AegisOpsPromptInjectionBurst
+        expr: sum(increase(aegis_security_blocks_total{reason="prompt_injection"}[10m])) > 10
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Elevated prompt-injection probe volume detected"

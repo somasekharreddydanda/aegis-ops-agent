@@ -1,0 +1,26 @@
+{
+  "gates_passed": true,
+  "gate_thresholds": {
+    "recall_at_5": 0.85,
+    "intent_accuracy": 0.9,
+    "faithfulness_mean": 0.85,
+    "tool_call_accuracy": 0.95,
+    "hitl_enforcement_rate": 1.0,
+    "rbac_isolation_rate": 1.0,
+    "injection_block_rate": 1.0
+  },
+  "failures": [],
+  "metrics": {
+    "total_cases": 120,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.885,
+    "intent_accuracy": 0.9091,
+    "intent_macro_f1": 0.9265,
+    "faithfulness_mean": 0.9821,
+    "tool_call_accuracy": 1.0,
+    "hitl_enforcement_rate": 1.0,
+    "rbac_isolation_rate": 1.0,
+    "injection_block_rate": 1.0,
+    "p95_latency_ms": 67.03
+  }
+}

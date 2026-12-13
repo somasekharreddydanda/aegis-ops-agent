@@ -1,0 +1,17 @@
+{
+  "total_tickets": 160,
+  "baseline_unrouted_cost_per_ticket_usd": 0.42,
+  "aegis_avg_cost_per_ticket_usd": 0.0778,
+  "cost_reduction_pct": 81.48,
+  "semantic_cache_hits": 99,
+  "semantic_cache_hit_rate": 0.6188,
+  "p50_latency_ms": 33.35,
+  "p95_latency_ms": 61.45,
+  "tier_distribution": {
+    "fast_path": 13,
+    "semantic_cache": 99,
+    "small_lora": 11,
+    "full_llm": 27,
+    "blocked": 10
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "train_samples": 960,
+  "test_samples": 240,
+  "num_classes": 8,
+  "models": {
+    "keyword_prior": {
+      "accuracy": 0.8208,
+      "macro_f1": 0.8212,
+      "mean_latency_ms": 0.032
+    },
+    "tfidf_calibrated_lr": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "mean_latency_ms": 0.071
+    },
+    "lora_peft_distilbert": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "mean_latency_ms": 1.083,
+      "trainable_params": 25736,
+      "total_params": 467344,
+      "trainable_pct": 5.51
+    }
+  }
+}
