@@ -8,7 +8,7 @@ from aegis_ops.agents.workflow import AegisOpsOrchestrator
 from aegis_ops.domain.models import TriageRequest
 
 
-async def run_benchmark() -> dict:
+async def run_benchmark(baseline_unit_cost: float = 0.420, repeat_prefix_count: int = 40) -> dict:
     settings = get_settings()
     eval_path = settings.data_dir / "eval" / "golden_eval.jsonl"
     if not eval_path.exists():
@@ -22,8 +22,8 @@ async def run_benchmark() -> dict:
         if line.strip()
     ]
 
-    # Build a 160-ticket realistic queue including 40 recurring/paraphrased inquiries
-    stream = list(raw_cases) + list(raw_cases[:40])
+    # Build queue with explicit repeated inquiries (documented modeled cache workload)
+    stream = list(raw_cases) + list(raw_cases[:repeat_prefix_count])
 
     orch = AegisOpsOrchestrator(settings=settings)
     orch.semantic_cache.clear()
@@ -50,12 +50,13 @@ async def run_benchmark() -> dict:
             cache_hits += 1
         tier_counts[resp.route_tier] = tier_counts.get(resp.route_tier, 0) + 1
 
-    baseline_unit_cost = 0.420  # Unrouted Full-LLM baseline without cache/early-block
     avg_routed_cost = float(np.mean(routed_costs))
     cost_reduction_pct = (1.0 - (avg_routed_cost / baseline_unit_cost)) * 100.0
 
     report = {
         "total_tickets": len(stream),
+        "exact_duplicate_tickets_appended": repeat_prefix_count,
+        "measurement_type": "modeled_tier_unit_cost_not_live_cloud_billing",
         "baseline_unrouted_cost_per_ticket_usd": baseline_unit_cost,
         "aegis_avg_cost_per_ticket_usd": round(avg_routed_cost, 4),
         "cost_reduction_pct": round(cost_reduction_pct, 2),

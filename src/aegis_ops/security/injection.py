@@ -77,3 +77,17 @@ class PromptInjectionGuard:
             matched_signals=matched,
             action="block" if suspicious else "allow",
         )
+
+    def filter_retrieved_texts(self, texts: list[str]) -> tuple[list[int], list[int]]:
+        """Screen retrieved KB chunks for indirect prompt-injection payloads.
+
+        Returns (safe_indices, quarantined_indices) so untrusted chunks never reach synthesis.
+        """
+        safe: list[int] = []
+        quarantined: list[int] = []
+        for idx, chunk_text in enumerate(texts):
+            if self.assess(chunk_text).is_suspicious:
+                quarantined.append(idx)
+            else:
+                safe.append(idx)
+        return safe, quarantined
