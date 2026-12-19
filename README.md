@@ -1,5 +1,12 @@
 # AegisOps — Enterprise Agentic Operations, RBAC Hybrid RAG & Cost-Optimized Triage Platform
 
+**How can an agent investigate a payment issue while respecting access permissions?**
+
+After the local setup, run `python -m eval.run_eval`. Compare each measured value with its threshold in `eval/results/eval_summary.json`. A failed gate stops the run. The evaluation uses project examples and does not measure a live payments system.
+
+[Read the evaluation code](eval/run_eval.py) · [Explore my other AI projects](https://github.com/somasekharreddydanda)
+
+
 > Production-style clean-room implementation of an enterprise BFSI/payment operations triage and remediation platform featuring RBAC-enforced hybrid retrieval, LoRA/PEFT tiered intent routing, semantic caching, idempotent Model Context Protocol (MCP) tools, and LangGraph Human-in-the-Loop (HITL) approval gates.
 
 ---
